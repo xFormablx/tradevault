@@ -369,15 +369,15 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .dd-opt:hover{background:rgba(200,144,63,.14);color:var(--text)}
 .dd-opt.sel{color:var(--text);background:var(--accent-dim);font-weight:700}
 .dd-opt.sel:after{content:'✓';margin-left:auto;color:var(--accent);font-size:10px}
-.dt-pop{width:290px;padding:14px}
+.dt-pop{width:290px;padding:14px;max-height:420px;overflow-y:auto;z-index:800}
 .dt-cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .dt-cal-head .dt-month{font:700 13px var(--f-body)}
 .dt-nav{width:27px;height:27px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--text-dim);cursor:pointer;display:grid;place-items:center;transition:.2s;font-family:var(--f-mono)}
 .dt-nav:hover{background:var(--accent-dim);color:var(--accent3);border-color:var(--accent)}
 .dt-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:5px}
 .dt-weekdays span{text-align:center;font:800 8.5px var(--f-body);color:var(--text-faint);text-transform:uppercase}
-.dt-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
-.dt-day{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;font-size:11.5px;color:var(--text-dim);transition:.2s var(--spring);cursor:pointer}
+.dt-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;min-height:0}
+.dt-day{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;font-size:11px;color:var(--text-dim);transition:.15s var(--spring);cursor:pointer;min-width:0}
 .dt-day:hover{background:rgba(200,144,63,.16);color:#fff;transform:scale(1.1)}
 .dt-day.pad{opacity:0;pointer-events:none}
 .dt-day.today{color:var(--accent3);font-weight:800;box-shadow:0 0 0 1px rgba(200,144,63,.5) inset}
@@ -513,6 +513,16 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .oauth-btn:hover{border-color:var(--accent);background:rgba(200,144,63,.08)}
 .auth-msg{min-height:17px;margin:12px 0 0;font-size:11px;line-height:1.45;color:var(--warn)}
 .auth-note{display:block;margin-top:12px;color:var(--text-faint);font-size:9.5px;line-height:1.45}
+/* Chart-Vorschau mit Custom-Icon statt broken image */
+.img-prev-wrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:rgba(255,255,255,.02)}
+.img-prev-icon{position:absolute;inset:0;display:grid;place-items:center;color:var(--text-faint);pointer-events:none}
+.img-prev-icon svg{width:36px;height:36px}
+.img-prev{width:100%;max-height:190px;object-fit:cover;display:block;position:relative;z-index:1}
+.img-remove{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:8px;border:0;background:rgba(5,5,5,.75);color:#fff;cursor:pointer;font-size:13px;backdrop-filter:blur(6px);z-index:3}
+/* Date-Picker Fixes */
+.dt-pop{max-height:420px;overflow-y:auto}
+.dt-days{min-height:0}
+.dt-day{min-width:0;font-size:11px}
 </style>
 </head><body>
 <div class="vignette"></div>
@@ -653,7 +663,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 <div class="field full"><label>Chart-Screenshot <span style="text-transform:none;font-weight:500;color:var(--text-faint)">(optional)</span></label>
 <div class="img-drop" id="imgDrop"><input type="file" id="imgInput" accept="image/*" hidden>
 <div class="img-drop-inner" id="imgDropInner">+ Chart-Bild hinzufügen<small>Klicken oder Datei hierher ziehen — wird komprimiert lokal gespeichert</small></div>
-<img id="imgPrev" class="img-prev" alt="Chart-Vorschau" hidden><button type="button" id="imgRemove" class="img-remove" hidden>×</button></div></div>
+<div class="img-prev-wrap" id="imgPrevWrap" hidden><div class="img-prev-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.5"/></svg></div><img id="imgPrev" class="img-prev" alt="Chart-Vorschau"><button type="button" id="imgRemove" class="img-remove">×</button></div></div></div>
 </div><div class="form-actions"><button type="button" class="btn ghost" onclick="closeModal()">Abbrechen</button><button class="btn primary">Trade speichern →</button></div></form></div></div>
 
 <!-- ============ DATE-PICKER ============ -->

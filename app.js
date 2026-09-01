@@ -577,8 +577,8 @@ loadNews();
 
 
 /* ============ SUPABASE AUTH & PROFIL ============ */
-const SUPABASE_URL='https://vdraxpilwhripcbxvtsk.supabase.co';
-const SUPABASE_ANON_KEY='sb_publishable_BwdGO-feiOh6uKjV4NcUCg_pOaxmBAM';
+const SUPABASE_URL='YOUR_SUPABASE_PROJECT_URL';
+const SUPABASE_ANON_KEY='YOUR_SUPABASE_PUBLISHABLE_ANON_KEY';
 let sb=null,currentUser=null;
 const sbConfigured=()=>window.supabase&&SUPABASE_URL.startsWith('https://')&&SUPABASE_ANON_KEY.length>20&&!SUPABASE_ANON_KEY.includes('YOUR_');
 function openAuth(){const m=$('authModal');if(!m)return;m.classList.add('open');if(!sbConfigured())showAuthMsg('Supabase ist noch nicht verbunden — trage Projekt-URL & Publishable Key ein.')}
