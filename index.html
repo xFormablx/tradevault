@@ -487,6 +487,11 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 @media(max-width:480px){h1{font-size:44px}.hero-actions .btn{width:100%}.metric strong{font-size:17px}.app-top h2{font-size:25px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.cta{padding:44px 18px}.pm-tabs{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 </style>
+<style id="setup-lock-css">
+.setup-lock{display:none;align-items:center;gap:6px;margin-top:6px;padding:8px 12px;border-radius:8px;background:rgba(200,144,63,.08);border:1px solid rgba(200,144,63,.25);color:var(--accent3);font-size:10px;font-weight:700}
+.lock-ic-sm{font-size:12px}
+.m-chip.locked{opacity:.35;pointer-events:none;filter:grayscale(.5)}
+</style>
 </head><body>
 <div class="vignette"></div>
 <div id="cArrow"><svg viewBox="0 0 24 24"><path d="M4 2 L20 12 L12.6 13.6 L9.2 21.2 Z" fill="#f9c85f" stroke="#0a0908" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
@@ -599,13 +604,14 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 <!-- ============ MODAL (Trade erfassen) ============ -->
 <div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><h3>Neuen Trade erfassen</h3><button class="close" onclick="closeModal()">×</button></div>
 <div class="pv-strip"><span class="pv-asset" id="pvAsset">ASSET</span><span class="pv-dir" id="pvDir">Long</span><span class="pv-pnl pos" id="pvPnl">+0,00€</span></div>
-<form id="tradeForm"><div class="form-grid">
-<div class="field"><label>Asset / Symbol</label><input required name="asset" placeholder="BTC, EURUSD, AAPL …" autocomplete="off"></div>
+<form id="tradeForm" novalidate><div class="form-grid">
+<div class="field"><label>Asset / Symbol</label><input name="asset" placeholder="BTC, EURUSD, AAPL …" autocomplete="off"></div>
 <div class="field"><label>Datum & Zeit</label><div class="dd" id="ddDate">
 <div class="dd-trig"><span id="dateTrigLabel">Jetzt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
 <div class="field"><label>Richtung</label><div class="seg-dir" id="segDir"><button type="button" class="seg-btn sel long" data-v="Long">Long</button><button type="button" class="seg-btn" data-v="Short">Short</button></div><input type="hidden" name="direction" id="dirInput" value="Long"></div>
-<div class="field"><label>P&L</label><input required type="number" step="0.01" name="pnl" placeholder="z. B. 125.50" inputmode="decimal"></div>
-<div class="field full"><label>Strategie / Setup</label><input name="setup" id="setupInput" placeholder="Wähle unten oder tippe neu …" autocomplete="off"><div class="m-chips" id="setupChips"></div></div>
+<div class="field"><label>P&L</label><input type="number" step="0.01" name="pnl" placeholder="z. B. 125.50" inputmode="decimal"></div>
+<div class="field full"><label>Strategie / Setup</label><input name="setup" id="setupInput" placeholder="Wähle unten oder tippe neu …" autocomplete="off" disabled>
+<div class="setup-lock" id="setupLock"><span class="lock-ic-sm">🔒</span><span>Pro-Feature</span></div><div class="m-chips" id="setupChips"></div></div>
 <div class="field full"><label>Chart-Screenshot <span style="text-transform:none;font-weight:500;color:var(--text-faint)">(optional)</span></label>
 <div class="img-drop" id="imgDrop"><input type="file" id="imgInput" accept="image/*" hidden>
 <div class="img-drop-inner" id="imgDropInner">+ Chart-Bild hinzufügen<small>Klicken oder Datei hierher ziehen — wird komprimiert lokal gespeichert</small></div>
@@ -651,9 +657,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 <div class="co-success" id="coSuccess"><div class="checkmark"><svg viewBox="0 0 24 24" fill="none" stroke="#04140d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h3>Testphase aktiv!</h3><p id="coSuccessText">Dein Pro-Monat ist freigeschaltet. Kein Abzug heute — wir erinnern dich vor Ablauf.</p><button class="btn primary" style="width:100%" onclick="closeCheckout();openApp()">Zum Journal →</button></div>
 </div></div>
 
-<div class="toast" id="toast"><span class="t-dot"></span><span id="toastText">Trade gespeichert</span></div>
-
-<script>
+<div <script>
 /* ============ Daten / State ============ */
 const KEY='tradevault_v3_trades',HKEY='tradevault_v3_habits',SKEY='tradevault_v3_settings',PKEY='tradevault_v3_plan',STRATK='tradevault_v3_strats',PAYK='tradevault_v3_payouts';
 let trades=[];try{trades=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{trades=[]}
@@ -785,8 +789,10 @@ $('dtApply').onclick=e=>{e.stopPropagation();dtSel.setHours(+($('dtHour').value|
 
 /* ============ Trade Modal ============ */
 const form=$('tradeForm');let pendingImg=null;
-function renderSetupChips(){$('setupChips').innerHTML=strategies.map(s=>`<span class="m-chip" data-s="${escapeHtml(s)}">${escapeHtml(s)}</span>`).join('');
-document.querySelectorAll('#setupChips .m-chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#setupChips .m-chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');form.setup.value=c.dataset.s})}
+function renderSetupChips(){const locked=!isPro;$('setupChips').innerHTML=strategies.map(s=>`<span class="m-chip ${locked?'locked':''}" data-s="${escapeHtml(s)}">${escapeHtml(s)}</span>`).join('');
+$('setupLock').style.display=locked?'flex':'none';
+$('setupInput').disabled=locked;
+document.querySelectorAll('#setupChips .m-chip').forEach(c=>c.onclick=()=>{if(locked){showToast('Strategien sind ein Pro-Feature');return}document.querySelectorAll('#setupChips .m-chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');form.setup.value=c.dataset.s})}
 function openModal(){dtSel=new Date();syncDtLabel();resetImg();renderSetupChips();updPv();$('modal').classList.add('open')}
 function closeModal(){$('modal').classList.remove('open');closeDtPop()}
 // Modal nur per X
@@ -810,7 +816,10 @@ $('imgPrev').src=pendingImg;$('imgPrev').hidden=false;$('imgRemove').hidden=fals
 URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f)}
 function resetImg(){pendingImg=null;imgInput.value='';$('imgPrev').hidden=true;$('imgRemove').hidden=true;$('imgDropInner').style.display=''}
 $('imgRemove').onclick=e=>{e.stopPropagation();resetImg()};
-form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form);const uid=(crypto.randomUUID?crypto.randomUUID():'t'+Date.now()+Math.random().toString(16).slice(2));
+form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form);
+ if(!f.get('asset').trim()){showToast('Bitte Asset eingeben');form.asset.focus();return}
+ if(!f.get('pnl')||isNaN(parseFloat(f.get('pnl')))){showToast('Bitte P&L eingeben');form.pnl.focus();return}
+ const uid=(crypto.randomUUID?crypto.randomUUID():'t'+Date.now()+Math.random().toString(16).slice(2));
 const setupVal=f.get('setup').trim()||'Ohne Setup';
 if(setupVal!=='Ohne Setup'&&!strategies.includes(setupVal)){strategies.push(setupVal);saveStrats()}
 trades.push({id:uid,asset:f.get('asset').trim().toUpperCase(),date:dtSel.toISOString(),direction:f.get('direction'),pnl:Number(f.get('pnl')),setup:setupVal,img:pendingImg||null});
@@ -1217,6 +1226,11 @@ setupCoinDrag($('coin'),$('coinWrap'));setupCoinDrag($('coinLp'),$('coinWrapLp')
 
 /* ============ Scroll-Reveal ============ */
 const obs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');obs.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+render();
+loadNews();
+</script>12});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
 render();
