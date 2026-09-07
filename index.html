@@ -1321,7 +1321,7 @@ function openProfileModal(){const m=$('profileModal');if(!m)return;m.classList.a
  const e=$('profileMail');if(e)e.textContent=sbUser?sbUser.email+' — Sync aktiv':(settings.email||'Nicht eingeloggt — nur lokal gespeichert');}
 function closeProfileModal(){$('profileModal')?.classList.remove('open')}
 const SB_URL='https://vdraxpilwhripcbxvtsk.supabase.co';
-const SB_KEY='DEIN_ANON_KEY_HIER';
+const SB_KEY='sb_publishable_BwdGO-feiOh6uKjV4NcUCg_pOaxmBAM';
 let sbc=null,sbUser=null,syncTimer=null;
 const sbReady=()=>window.supabase&&SB_KEY.length>30&&!SB_KEY.includes('DEIN');
 function cloudMsg(m){const e=$('cloudMsg');if(e)e.textContent=m||'';if(m)showToast(m)}
