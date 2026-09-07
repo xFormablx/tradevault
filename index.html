@@ -369,15 +369,15 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .dd-opt:hover{background:rgba(200,144,63,.14);color:var(--text)}
 .dd-opt.sel{color:var(--text);background:var(--accent-dim);font-weight:700}
 .dd-opt.sel:after{content:'✓';margin-left:auto;color:var(--accent);font-size:10px}
-.dt-pop{width:290px;padding:14px}
+.dt-pop{width:300px;padding:14px;max-height:400px;overflow-y:auto;overflow-x:hidden;z-index:950}
 .dt-cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .dt-cal-head .dt-month{font:700 13px var(--f-body)}
 .dt-nav{width:27px;height:27px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--text-dim);cursor:pointer;display:grid;place-items:center;transition:.2s;font-family:var(--f-mono)}
 .dt-nav:hover{background:var(--accent-dim);color:var(--accent3);border-color:var(--accent)}
 .dt-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:5px}
 .dt-weekdays span{text-align:center;font:800 8.5px var(--f-body);color:var(--text-faint);text-transform:uppercase}
-.dt-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
-.dt-day{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;font-size:11.5px;color:var(--text-dim);transition:.2s var(--spring);cursor:pointer}
+.dt-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.dt-day{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;font-size:11px;color:var(--text-dim);transition:.15s var(--spring);cursor:pointer;min-width:0}
 .dt-day:hover{background:rgba(200,144,63,.16);color:#fff;transform:scale(1.1)}
 .dt-day.pad{opacity:0;pointer-events:none}
 .dt-day.today{color:var(--accent3);font-weight:800;box-shadow:0 0 0 1px rgba(200,144,63,.5) inset}
@@ -487,6 +487,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 @media(max-width:480px){h1{font-size:44px}.hero-actions .btn{width:100%}.metric strong{font-size:17px}.app-top h2{font-size:25px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.cta{padding:44px 18px}.pm-tabs{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head><body>
 <div class="vignette"></div>
 <div id="cArrow"><svg viewBox="0 0 24 24"><path d="M4 2 L20 12 L12.6 13.6 L9.2 21.2 Z" fill="#f9c85f" stroke="#0a0908" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
@@ -494,7 +495,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 <!-- ============ LANDING ============ -->
 <div class="landing" id="landing"><div class="wrap">
 <nav class="nav"><div class="brand"><div class="coin-wrap" id="coinWrapLp"><div class="coin" id="coinLp"><div class="rim"></div><div class="face"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#14151d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l6-7 4 4 6-8"/><path d="M15 5h5v5"/></svg></div></div><div class="sheen"></div></div></div><div><span class="logo-wordmark">TradeVault</span><small class="logo-sub">LEDGER · EST. TODAY</small></div></div>
-<div class="nav-links"><a href="#features">Features</a><a href="#pricing">Preise</a><button class="btn ghost" onclick="openApp()">Journal</button><button class="btn ghost" onclick="openApp()">Login / Sign up</button></div></nav>
+<div class="nav-links"><a href="#features">Features</a><a href="#pricing">Preise</a><button class="btn ghost" onclick="openApp()">Journal</button><button class="btn primary" onclick="openAuthPage()">Login / Sign up</button></div></nav>
 <section class="hero"><div><div class="hero-badge"><i class="pulse-dot"></i>Dein Edge beginnt mit Klarheit</div><h1>Trade weniger.<br><span class="grad">Versteh mehr.</span></h1><p class="lead">Das Trading-Journal, das aus jedem Trade einen klaren nächsten Schritt macht. Erkenne Muster, schütze dein Risiko und baue echte Konsistenz auf.</p><div class="hero-actions"><button class="btn primary" onclick="openCheckout('pro')">1 Monat kostenlos starten →</button><a class="btn ghost" href="#features">Features entdecken</a></div><div class="note">Karte hinterlegen, 30 Tage 0€, danach jederzeit kündbar</div></div>
 <div class="terminal" id="heroPreview" data-tilt="7"><div class="glare"></div><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="board"><div class="board-title"><span>DEIN PERFORMANCE-SNAPSHOT</span><b>● LIVE</b></div><div class="mini-stats"><div class="mini"><span>Netto P&L</span><strong class="pos">+2.840€</strong></div><div class="mini"><span>Winrate</span><strong>68%</strong></div><div class="mini"><span>Profit Factor</span><strong>2.40</strong></div></div><div class="chart"><svg viewBox="0 0 480 130" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#6fac7f" stop-opacity=".3"/><stop offset="1" stop-color="#6fac7f" stop-opacity="0"/></linearGradient></defs><path d="M0 110 L45 98 L80 104 L123 77 L165 88 L210 68 L255 75 L297 41 L338 53 L381 28 L426 35 L480 8 L480 130 L0 130Z" fill="url(#area)" stroke="none"/><path class="line" d="M0 110 L45 98 L80 104 L123 77 L165 88 L210 68 L255 75 L297 41 L338 53 L381 28 L426 35 L480 8" fill="none" stroke="#6fac7f" stroke-width="2.6"/></svg></div><div class="insight"><span class="spark">✦</span><span><b>AI Insight:</b> Deine Breakout-Setups laufen aktuell deutlich stabiler als Reversal-Trades.</span></div></div></div></section></div>
 <div class="strip"><div class="wrap strip-inner"><span>Ein Journal ist kein Garant für Gewinne — aber es macht deine Entscheidungen sichtbar.</span><strong>PLAN → EXECUTE → REVIEW → IMPROVE</strong></div></div>
@@ -532,10 +533,10 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 <button class="nav-btn" data-view="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M8 17V9m5 8V5m5 12v-6"/></svg><span class="lbl">Analytics</span><span class="nav-lock" data-lock><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span></button>
 <button class="nav-btn" data-view="auszahlungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg><span class="lbl">Auszahlungen</span><span class="nav-lock" data-lock><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span></button>
 <button class="nav-btn" data-view="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V4.5A2 2 0 016 2.5h14v17H6a2 2 0 01-2-2z"/><path d="M8 7h6M8 11h8"/></svg><span class="lbl">News</span><span class="nav-lock" data-lock><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span></button>
-<button class="nav-btn" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.01a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51h.01a1.65 1.65 0 001.82.33l.06.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.01a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span class="lbl">Settings</span></button>
+
 </nav>
 <div class="side-bottom"><div class="mini-ring" id="miniRing" style="--sc:0"><span id="miniScore">—</span></div><small>TradeScore</small><br><span class="plan-chip" id="planChip">STARTER</span></div></aside>
-<main class="main"><div class="app-top"><div><h2 id="viewTitle">Dein Journal</h2><p id="today"></p></div><div style="display:flex;gap:9px"><button class="btn ghost" onclick="switchView('settings')" title="Einstellungen"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button><button class="btn primary" onclick="openModal()">+ Trade</button></div></div>
+<main class="main"><div class="app-top"><div><h2 id="viewTitle">Dein Journal</h2><p id="today"></p></div><div style="display:flex;gap:9px"><button class="btn ghost" onclick="exportCSV()" id="exportHidden" style="display:none">Export</button><button class="btn ghost" onclick="openProfileModal()" title="Profil &amp; Einstellungen" style="width:40px;height:40px;padding:0;border-radius:50%;font:800 13px var(--f-mono)"><span id="profileInit">TV</span></button><button class="btn primary" onclick="openModal()">+ Trade</button></div></div>
 
 <section id="dashboard" class="view-in"><div class="metrics">
 <div class="metric" data-tilt="3"><span>Netto P&L</span><strong id="net">0,00€</strong><small id="netHint">Noch keine Daten</small></div>
@@ -578,14 +579,55 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 <p class="dim-note" id="newsSource">Lade Wirtschaftskalender …</p>
 <div id="newsList"><div class="empty">Lade Events …</div></div><button class="btn ghost" id="newsRefresh" style="margin-top:16px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-2.64-6.36M21 3v6h-6"/></svg>Aktualisieren</button></div></section>
 
-<section id="settings" hidden><div class="settings-grid">
+
+</main></div></div>
+
+<div id="authPage" style="display:none;position:fixed;inset:0;z-index:800;background:var(--bg);overflow-y:auto">
+<div style="min-height:100vh;display:grid;place-items:center;padding:24px;position:relative">
+<button class="btn ghost" style="position:absolute;top:22px;right:24px" onclick="closeAuthPage()">✕ Zurück</button>
+<div style="width:min(420px,100%);border:1px solid var(--border-strong);background:linear-gradient(180deg,rgba(18,16,13,.96),rgba(8,7,6,.97));border-radius:24px;padding:34px;box-shadow:0 70px 140px -45px #000">
+<h2 style="font:700 28px/1.1 var(--f-display);letter-spacing:-.03em;margin:0 0 8px" id="authTitle">Willkommen zurück</h2>
+<p style="color:var(--text-dim);font-size:12.5px;margin:0 0 22px" id="authSub">Melde dich an — deine Trades synchronisieren sich automatisch auf all deinen Geräten.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:11px;margin-bottom:18px">
+<button type="button" id="tabLogin" style="border:0;border-radius:8px;padding:9px;font:700 11.5px var(--f-body);background:rgba(200,144,63,.14);color:var(--accent3);cursor:pointer">Login</button>
+<button type="button" id="tabRegister" style="border:0;border-radius:8px;padding:9px;font:700 11.5px var(--f-body);background:transparent;color:var(--text-dim);cursor:pointer">Registrieren</button>
+</div>
+<div style="display:grid;gap:10px">
+<input id="cloudMail" type="email" placeholder="E-Mail" style="width:100%;padding:13px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);outline:none;color:var(--text);font:500 13px var(--f-body);box-sizing:border-box">
+<input id="cloudPass" type="password" placeholder="Passwort (min. 6 Zeichen)" style="width:100%;padding:13px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);outline:none;color:var(--text);font:500 13px var(--f-body);box-sizing:border-box">
+<input id="cloudName" placeholder="Dein Name (optional)" style="display:none;width:100%;padding:13px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);outline:none;color:var(--text);font:500 13px var(--f-body);box-sizing:border-box">
+</div>
+<p id="cloudMsg" style="font-size:11px;color:var(--warn);min-height:15px;margin:10px 0 0"></p>
+<button class="btn primary" style="width:100%;margin-top:12px" id="authSubmit" onclick="cloudLogin()">Anmelden</button>
+<button class="btn ghost" style="width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:9px" onclick="cloudMagic()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="url(#mlg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="mlg" x1="0" y1="0" x2="24" y2="24"><stop offset="0" stop-color="#c8903f"/><stop offset="1" stop-color="#f9c85f"/></linearGradient></defs><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8L19 13"/><path d="M17.8 6.2L19 5"/><path d="M12.2 6.2L11 5"/><path d="M12.2 11.8L11 13"/><path d="M3 21l9-9"/></svg><span>Mit Magic Link einloggen</span></button>
+<button style="width:100%;margin-top:10px;border:0;background:none;color:var(--text-dim);font:600 11px var(--f-body);cursor:pointer" onclick="cloudReset()">Passwort vergessen?</button>
+<div style="display:grid;gap:8px;margin-top:14px">
+<button class="btn ghost" style="width:100%;display:flex;align-items:center;justify-content:center;gap:9px" onclick="cloudOAuth('google')"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18A11 11 0 001 12c0 1.78.43 3.45 1.18 4.94l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>Mit Google fortfahren</button>
+<button class="btn ghost" style="width:100%;display:flex;align-items:center;justify-content:center;gap:9px;opacity:.4;cursor:not-allowed" disabled title="Bald verfügbar"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>Mit Apple fortfahren<span style="font-size:8px;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:99px;background:rgba(200,144,63,.15);color:var(--accent3);border:1px solid rgba(200,144,63,.3)">BALD</span></button>
+</div>
+<p style="font-size:9.5px;color:var(--text-faint);margin:14px 0 0;line-height:1.5">Neue Konten erhalten je nach Einstellung eine Bestätigungs-E-Mail. Deine Daten bleiben privat.</p>
+</div></div></div>
+
+<div id="resetPage" style="display:none;position:fixed;inset:0;z-index:850;background:var(--bg)">
+<div style="min-height:100vh;display:grid;place-items:center;padding:24px">
+<div style="width:min(400px,100%);border:1px solid var(--border-strong);background:linear-gradient(180deg,rgba(18,16,13,.96),rgba(8,7,6,.97));border-radius:24px;padding:34px;box-shadow:0 70px 140px -45px #000;text-align:center">
+<div class="avatar-big" style="margin:0 auto 16px">TV</div>
+<h2 style="font:700 24px var(--f-display);margin:0 0 8px">Neues Passwort</h2>
+<p style="color:var(--text-dim);font-size:12px;margin:0 0 20px">Vergib ein neues Passwort für dein TradeVault-Konto.</p>
+<input id="resetPass1" type="password" placeholder="Neues Passwort (min. 6 Zeichen)" style="width:100%;padding:13px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);outline:none;color:var(--text);font:500 13px var(--f-body);box-sizing:border-box;margin-bottom:10px">
+<input id="resetPass2" type="password" placeholder="Passwort wiederholen" style="width:100%;padding:13px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);outline:none;color:var(--text);font:500 13px var(--f-body);box-sizing:border-box">
+<p id="resetMsg" style="font-size:11px;color:var(--warn);min-height:15px;margin:10px 0 0"></p>
+<button class="btn primary" style="width:100%;margin-top:12px" onclick="cloudSetNewPass()">Passwort speichern</button>
+</div></div></div>
+
+<div class="modal" id="profileModal"><div class="dialog" style="width:min(880px,100%)"><div class="dialog-head"><h3>Konto &amp; Einstellungen</h3><button class="close" onclick="closeProfileModal()">✕</button></div><div class="konto-row" style="display:flex;align-items:center;gap:14px;margin-bottom:16px"><div class="avatar-big" id="profileAvatarBig">TV</div><div><b id="profileName">Trader</b><small id="profileMail" style="display:block;color:var(--text-faint);font-size:10.5px">Nicht eingeloggt — nur lokal gespeichert</small></div></div><div class="panel" style="margin-bottom:13px" id="cloudIn" hidden><h3 style="margin-bottom:8px">Cloud-Sync</h3><div class="set-row"><div><label>Status</label><small>Alle Daten werden automatisch synchronisiert</small></div><span class="tag">● SYNC AKTIV</span></div><div class="set-row"><div><label>Letzter Sync</label><small id="cloudLast">—</small></div><button class="btn ghost" onclick="cloudPush(true)">Jetzt synchronisieren</button></div><div class="set-row"><div><label>E-Mail ändern</label><small>Bestätigungs-Link geht an die neue Adresse</small></div><button class="btn ghost" onclick="cloudChangeMail()">Link senden</button></div><button class="btn ghost" style="width:100%" onclick="cloudLogout()">Abmelden</button></div><div class="panel" style="margin-bottom:13px" id="cloudOut"><h3 style="margin-bottom:8px">Cloud-Sync</h3><p class="dim-note" style="margin:0 0 12px">Logge dich ein, damit deine Trades, Habits und Einstellungen auf all deinen Geräten synchronisiert werden.</p><button class="btn primary" style="width:100%" onclick="closeProfileModal();openAuthPage()">Anmelden / Registrieren</button></div><div class="settings-grid">
 <div class="panel"><h3>Konto & Profil</h3><div class="konto-row"><div class="avatar-big" id="avatarBig">TV</div><div><b id="kontoNameView">Trader</b><small id="kontoMailView">Keine E-Mail hinterlegt</small></div></div>
 <div class="set-row"><div><label>Name</label><small>Wird in deinem Profil angezeigt</small></div><input id="setName" placeholder="Dein Name"></div>
-<div class="set-row"><div><label>E-Mail</label><small>Für Login & Benachrichtigungen</small></div><input id="setMail" type="email" placeholder="du@beispiel.de"></div>
+<div class="set-row"><div><label>E-Mail</label><small>Für Login & Benachrichtigungen</small></div><input id="setMail" type="email" placeholder="du@beispiel.de" readonly style="opacity:.55;cursor:not-allowed" title="E-Mail nur per Bestätigungs-Link änderbar"></div>
 <div class="set-row"><div><label>Risiko pro Trade</label><small>In Prozent deines Kontos</small></div><input type="number" id="setRisk" min="0.1" max="10" step="0.1"></div>
 <div class="set-row"><div><label>Währung</label><small>Für alle P&L-Anzeigen</small></div><div id="ddCurrency"></div></div>
 <div class="set-row"><div><label>Sprache</label><small>Auto nach Standort per IP</small></div><div id="ddLang"></div></div>
-<div class="set-row"><div><label>Profil speichern</label><small>Name & E-Mail lokal speichern</small></div><button class="btn ghost" onclick="saveProfile()">Speichern</button></div></div>
+<div class="set-row"><div><label>Profil speichern</label><small>Name speichern</small></div><button class="btn ghost" onclick="saveProfile()">Speichern</button></div></div>
 <div class="panel"><h3>Abo & Plan</h3>
 <div class="set-row"><div><label>Dein Plan</label><small id="planInfo">Starter — kostenlos</small></div><span class="plan-chip" id="planChipSet">STARTER</span></div>
 <div class="set-row"><div><label>Upgrade</label><small>1 Monat Pro kostenlos testen</small></div><button class="btn primary" onclick="openCheckout('pro')">Upgrade</button></div>
@@ -593,19 +635,19 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 <h3 style="margin-top:22px">Daten</h3>
 <div class="set-row"><div><label>Backup</label><small>Alle Trades als CSV sichern</small></div><button class="btn ghost" onclick="exportCSV()">Exportieren</button></div></div>
 <div class="panel danger-zone"><h3>Gefahrenzone</h3><p class="dim-note" style="margin:0 0 14px">Löscht unwiderruflich alle gespeicherten Trades, Habits, Strategien und Auszahlungen auf diesem Gerät.</p><button class="btn danger" id="wipeBtn">Alle Daten löschen</button></div>
-</div></section>
-</main></div></div>
+</div></div></div>
 
 <!-- ============ MODAL (Trade erfassen) ============ -->
 <div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><h3>Neuen Trade erfassen</h3><button class="close" onclick="closeModal()">×</button></div>
 <div class="pv-strip"><span class="pv-asset" id="pvAsset">ASSET</span><span class="pv-dir" id="pvDir">Long</span><span class="pv-pnl pos" id="pvPnl">+0,00€</span></div>
-<form id="tradeForm"><div class="form-grid">
-<div class="field"><label>Asset / Symbol</label><input required name="asset" placeholder="BTC, EURUSD, AAPL …" autocomplete="off"></div>
+<form id="tradeForm" novalidate><div class="form-grid">
+<div class="field"><label>Asset / Symbol</label><input name="asset" placeholder="BTC, EURUSD, AAPL …" autocomplete="off"></div>
 <div class="field"><label>Datum & Zeit</label><div class="dd" id="ddDate">
 <div class="dd-trig"><span id="dateTrigLabel">Jetzt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
 <div class="field"><label>Richtung</label><div class="seg-dir" id="segDir"><button type="button" class="seg-btn sel long" data-v="Long">Long</button><button type="button" class="seg-btn" data-v="Short">Short</button></div><input type="hidden" name="direction" id="dirInput" value="Long"></div>
-<div class="field"><label>P&L</label><input required type="number" step="0.01" name="pnl" placeholder="z. B. 125.50" inputmode="decimal"></div>
-<div class="field full"><label>Strategie / Setup</label><input name="setup" id="setupInput" placeholder="Wähle unten oder tippe neu …" autocomplete="off"><div class="m-chips" id="setupChips"></div></div>
+<div class="field"><label>P&L</label><input type="number" step="0.01" name="pnl" placeholder="z. B. 125.50" inputmode="decimal"></div>
+<div class="field full"><label>Strategie / Setup</label><input name="setup" id="setupInput" placeholder="Wähle unten oder tippe neu …" autocomplete="off">
+<div id="setupLock" style="display:none;align-items:center;gap:6px;margin-top:6px;padding:8px 12px;border-radius:8px;background:rgba(200,144,63,.08);border:1px solid rgba(200,144,63,.25);color:var(--accent3);font-size:10px;font-weight:700"><span>🔒</span><span>Eigene Strategien tippen ist ein Pro-Feature</span></div><div class="m-chips" id="setupChips"></div></div>
 <div class="field full"><label>Chart-Screenshot <span style="text-transform:none;font-weight:500;color:var(--text-faint)">(optional)</span></label>
 <div class="img-drop" id="imgDrop"><input type="file" id="imgInput" accept="image/*" hidden>
 <div class="img-drop-inner" id="imgDropInner">+ Chart-Bild hinzufügen<small>Klicken oder Datei hierher ziehen — wird komprimiert lokal gespeichert</small></div>
@@ -785,7 +827,8 @@ $('dtApply').onclick=e=>{e.stopPropagation();dtSel.setHours(+($('dtHour').value|
 
 /* ============ Trade Modal ============ */
 const form=$('tradeForm');let pendingImg=null;
-function renderSetupChips(){$('setupChips').innerHTML=strategies.map(s=>`<span class="m-chip" data-s="${escapeHtml(s)}">${escapeHtml(s)}</span>`).join('');
+function renderSetupChips(){const locked=!isPro;const lock=$('setupLock');if(lock)lock.style.display=locked?'flex':'none';const inp=$('setupInput');if(inp){inp.disabled=locked;inp.style.opacity=locked?.4:1}
+$('setupChips').innerHTML=strategies.map(s=>`<span class="m-chip" data-s="${escapeHtml(s)}">${escapeHtml(s)}</span>`).join('');
 document.querySelectorAll('#setupChips .m-chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#setupChips .m-chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');form.setup.value=c.dataset.s})}
 function openModal(){dtSel=new Date();syncDtLabel();resetImg();renderSetupChips();updPv();$('modal').classList.add('open')}
 function closeModal(){$('modal').classList.remove('open');closeDtPop()}
@@ -810,7 +853,10 @@ $('imgPrev').src=pendingImg;$('imgPrev').hidden=false;$('imgRemove').hidden=fals
 URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f)}
 function resetImg(){pendingImg=null;imgInput.value='';$('imgPrev').hidden=true;$('imgRemove').hidden=true;$('imgDropInner').style.display=''}
 $('imgRemove').onclick=e=>{e.stopPropagation();resetImg()};
-form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form);const uid=(crypto.randomUUID?crypto.randomUUID():'t'+Date.now()+Math.random().toString(16).slice(2));
+form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form);
+ if(!f.get('asset').trim()){showToast('Bitte Asset eingeben');form.asset.focus();return}
+ if(!f.get('pnl')||isNaN(parseFloat(f.get('pnl')))){showToast('Bitte P&L eingeben');form.pnl.focus();return}
+ const uid=(crypto.randomUUID?crypto.randomUUID():'t'+Date.now()+Math.random().toString(16).slice(2));
 const setupVal=f.get('setup').trim()||'Ohne Setup';
 if(setupVal!=='Ohne Setup'&&!strategies.includes(setupVal)){strategies.push(setupVal);saveStrats()}
 trades.push({id:uid,asset:f.get('asset').trim().toUpperCase(),date:dtSel.toISOString(),direction:f.get('direction'),pnl:Number(f.get('pnl')),setup:setupVal,img:pendingImg||null});
@@ -1115,11 +1161,11 @@ const csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='tradevault-export.csv';a.click();URL.revokeObjectURL(a.href);showToast('CSV exportiert')}
 
 /* ============ Navigation ============ */
-const TITLES={dashboard:'Dein Journal',trades:'Alle Trades',kalender:'Trading-Kalender',strategien:'Strategien',habits:'Habit Tracker',analytics:'Analytics',auszahlungen:'Auszahlungen',news:'Live News',settings:'Einstellungen'};
+const TITLES={dashboard:'Dein Journal',trades:'Alle Trades',kalender:'Trading-Kalender',strategien:'Strategien',habits:'Habit Tracker',analytics:'Analytics',auszahlungen:'Auszahlungen',news:'Live News'};
 document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');const v=b.dataset.view;
-Object.keys(TITLES).forEach(k=>$(k).hidden=k!==v);
-const sec=$(v);sec.classList.remove('view-in');void sec.offsetWidth;sec.classList.add('view-in');
-$('viewTitle').textContent=(settings.lang==='en'&&EN[TITLES[v]])?EN[TITLES[v]]:TITLES[v];
+Object.keys(TITLES).forEach(k=>{const el=$(k);if(el)el.hidden=k!==v});
+const sec=$(v);if(sec){sec.classList.remove('view-in');void sec.offsetWidth;sec.classList.add('view-in')}
+const vt=$('viewTitle');if(vt)vt.textContent=(settings.lang==='en'&&EN[TITLES[v]])?EN[TITLES[v]]:TITLES[v];
 if(v==='news'&&!newsLoaded){loadNews()}});
 
 /* ============ Checkout ============ */
@@ -1221,4 +1267,106 @@ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
 render();
 loadNews();
+
+/* ============ AUTH, PROFIL, MAIL-FLOWS & CLOUD ============ */
+let authMode='login';
+function openAuthPage(){const p=$('authPage');if(!p)return;p.style.display='block';setAuthMode('login');setTimeout(()=>$('cloudMail')?.focus(),100)}
+function closeAuthPage(){const p=$('authPage');if(p)p.style.display='none';history.replaceState(null,'',location.pathname)}
+function setAuthMode(m){authMode=m;const l=$('tabLogin'),r=$('tabRegister');
+ if(l){l.style.background=m==='login'?'rgba(200,144,63,.14)':'transparent';l.style.color=m==='login'?'var(--accent3)':'var(--text-dim)'}
+ if(r){r.style.background=m==='register'?'rgba(200,144,63,.14)':'transparent';r.style.color=m==='register'?'var(--accent3)':'var(--text-dim)'}
+ const t=$('authTitle');if(t)t.textContent=m==='login'?'Willkommen zurück':'Konto erstellen';
+ const s=$('authSub');if(s)s.textContent=m==='login'?'Melde dich an — deine Trades synchronisieren sich automatisch auf all deinen Geräten.':'Erstelle dein kostenloses Konto — deine Daten bleiben privat.';
+ const b=$('authSubmit');if(b)b.textContent=m==='login'?'Anmelden':'Konto erstellen';
+ const n=$('cloudName');if(n)n.style.display=m==='register'?'block':'none';cloudMsg('')}
+function openProfileModal(){const m=$('profileModal');if(!m)return;m.classList.add('open');
+ const ini=(settings.name||settings.email||'TV').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'TV';
+ const a=$('profileAvatarBig');if(a)a.textContent=ini;const p=$('profileInit');if(p)p.textContent=ini;
+ const n=$('profileName');if(n)n.textContent=settings.name||'Trader';
+ const e=$('profileMail');if(e)e.textContent=sbUser?sbUser.email+' — Sync aktiv':(settings.email||'Nicht eingeloggt — nur lokal gespeichert');}
+function closeProfileModal(){$('profileModal')?.classList.remove('open')}
+
+const SB_URL='https://vdraxpilwhripcbxvtsk.supabase.co';
+const SB_KEY='DEIN_ANON_KEY_HIER';
+let sbc=null,sbUser=null,syncTimer=null;
+const sbReady=()=>window.supabase&&SB_KEY.length>30&&!SB_KEY.includes('DEIN');
+function cloudMsg(m){const e=$('cloudMsg');if(e)e.textContent=m||'';if(m)showToast(m)}
+function cloudState(){return{trades:trades.map(t=>({...t,img:null})),habits,settings,strategies,payouts,plan,updated:new Date().toISOString()}}
+async function cloudPush(manual){if(!sbc||!sbUser)return;try{
+ const{error}=await sbc.from('user_data').upsert({user_id:sbUser.id,data:cloudState()});
+ const lm=$('cloudLast');if(lm)lm.textContent=new Date().toLocaleTimeString('de-DE');
+ if(manual)showToast(error?'Sync fehlgeschlagen: '+error.message:'Cloud-Sync abgeschlossen ✓')}catch(e){if(manual)showToast('Sync fehlgeschlagen')}}
+function cloudQueue(){if(!sbUser)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>cloudPush(false),1500)}
+async function cloudPull(){if(!sbc||!sbUser)return;try{const{data,error}=await sbc.from('user_data').select('data').eq('user_id',sbUser.id).maybeSingle();
+ if(error){showToast('Cloud-Laden fehlgeschlagen — user_data-Tabelle angelegt?');return}
+ if(data&&data.data){const d=data.data;if(Array.isArray(d.trades)&&d.trades.length){const localImgs={};trades.forEach(t=>{if(t.img)localImgs[t.id]=t.img});trades=d.trades.map(t=>({...t,img:localImgs[t.id]||''}))}
+ if(Array.isArray(d.habits))habits=d.habits;if(d.settings)Object.assign(settings,d.settings);if(Array.isArray(d.strategies))strategies=d.strategies;if(Array.isArray(d.payouts))payouts=d.payouts;if(d.plan)plan=d.plan;
+ saveTrades();saveHabits();saveSettings();saveStrats();savePayouts();writePlan(plan);render();showToast('Daten aus Cloud geladen ✓')}}catch(e){showToast('Cloud-Laden fehlgeschlagen')}}
+function cloudUI(on){const o=$('cloudOut'),i=$('cloudIn');if(o)o.hidden=on;if(i)i.hidden=!on}
+async function cloudLogin(){if(authMode==='register')return cloudRegister();
+ if(!sbReady())return cloudMsg('Cloud nicht konfiguriert — Anon Key fehlt in der Datei');
+ if(!sbc)sbc=supabase.createClient(SB_URL,SB_KEY);
+ const email=$('cloudMail').value.trim(),pass=$('cloudPass').value;
+ if(!email||!pass)return cloudMsg('E-Mail & Passwort eingeben');
+ cloudMsg('Anmelden …');
+ const{data,error}=await sbc.auth.signInWithPassword({email,password:pass});
+ if(error)return cloudMsg(error.message==='Invalid login credentials'?'Falsche E-Mail oder Passwort':error.message);
+ sbUser=data.user;cloudUI(true);cloudMsg('');closeAuthPage();openApp();await cloudPull();showToast('Eingeloggt — Sync aktiv ✓')}
+async function cloudRegister(){if(!sbReady())return cloudMsg('Cloud nicht konfiguriert — Anon Key fehlt');
+ if(!sbc)sbc=supabase.createClient(SB_URL,SB_KEY);
+ const email=$('cloudMail').value.trim(),pass=$('cloudPass').value,name=$('cloudName')?$('cloudName').value.trim():'';
+ if(!email||pass.length<6)return cloudMsg('E-Mail + Passwort (min. 6 Zeichen)');
+ cloudMsg('Konto wird erstellt …');
+ const{data,error}=await sbc.auth.signUp({email,password:pass,options:{emailRedirectTo:location.origin,data:{display_name:name}}});
+ if(error)return cloudMsg(error.message);
+ if(name){settings.name=name;saveSettings()}
+ if(data.session){sbUser=data.session.user;cloudUI(true);cloudMsg('');closeAuthPage();openApp();showToast('Konto erstellt — Sync aktiv ✓');await cloudPush(false)}
+ else cloudMsg('Konto erstellt — bestätige die E-Mail und melde dich an')}
+async function cloudMagic(){if(!sbReady())return cloudMsg('Cloud nicht konfiguriert');
+ if(!sbc)sbc=supabase.createClient(SB_URL,SB_KEY);
+ const email=$('cloudMail').value.trim();if(!email||!email.includes('@'))return cloudMsg('Gib zuerst deine E-Mail ein');
+ const{error}=await sbc.auth.signInWithOtp({email:email,options:{emailRedirectTo:location.origin}});
+ cloudMsg(error?error.message:'Magic Link gesendet — Postfach prüfen und Link klicken')}
+async function cloudReset(){if(!sbReady())return cloudMsg('Cloud nicht konfiguriert');
+ if(!sbc)sbc=supabase.createClient(SB_URL,SB_KEY);
+ const email=$('cloudMail').value.trim();if(!email)return cloudMsg('Gib zuerst deine E-Mail ein');
+ const{error}=await sbc.auth.resetPasswordForEmail(email,{redirectTo:location.origin});
+ cloudMsg(error?error.message:'Reset-E-Mail gesendet — Postfach prüfen')}
+async function cloudOAuth(provider){if(!sbReady())return cloudMsg('Cloud nicht konfiguriert');
+ if(!sbc)sbc=supabase.createClient(SB_URL,SB_KEY);
+ await sbc.auth.signInWithOAuth({provider:provider,options:{redirectTo:location.origin}})}
+async function cloudChangeMail(){if(!sbc||!sbUser)return showToast('Nicht eingeloggt');
+ const neu=prompt('Neue E-Mail-Adresse eingeben:');if(!neu||!neu.includes('@'))return;
+ const{error}=await sbc.auth.updateUser({email:neu});
+ showToast(error?error.message:'Bestätigungs-Link an '+neu+' gesendet — erst nach Klick aktiv')}
+async function cloudSetNewPass(){if(!sbc)return;const p1=$('resetPass1').value,p2=$('resetPass2').value;
+ const m=$('resetMsg');
+ if(p1.length<6){m.textContent='Mindestens 6 Zeichen';return}
+ if(p1!==p2){m.textContent='Passwörter stimmen nicht überein';return}
+ const{error}=await sbc.auth.updateUser({password:p1});
+ if(error){m.textContent=error.message;return}
+ $('resetPage').style.display='none';history.replaceState(null,'',location.pathname);
+ showToast('Passwort geändert ✓ — du bist eingeloggt')}
+async function cloudLogout(){if(sbc)await sbc.auth.signOut();sbUser=null;cloudUI(false);showToast('Abgemeldet — Daten bleiben lokal')}
+
+(function handleMailRedirect(){if(!sbReady())return;
+ sbc=supabase.createClient(SB_URL,SB_KEY);
+ const params=new URLSearchParams(location.search);
+ const hashParams=new URLSearchParams(location.hash.replace(/^#/,''));
+ const type=params.get('type')||hashParams.get('type');
+ const hasToken=location.hash.includes('access_token')||params.get('code');
+ sbc.auth.onAuthStateChange((ev,session)=>{
+  if(session&&session.user){sbUser=session.user;cloudUI(true);
+   if(ev==='SIGNED_IN'){closeAuthPage();openApp();cloudPull()}}});
+ sbc.auth.getSession().then(async res=>{
+  const data=res.data;
+  if(data&&data.session&&data.session.user){sbUser=data.session.user;cloudUI(true);await cloudPull()}
+  if(type==='recovery'&&hasToken){const rp=$('resetPage');if(rp)rp.style.display='block'}
+  else if(type==='signup'||type==='email_change'){showToast('E-Mail bestätigt ✓');history.replaceState(null,'',location.pathname)}});
+ const wrap=(fn,name)=>{window[name]=function(){const r=fn.apply(this,arguments);cloudQueue();return r}};
+ wrap(saveTrades,'saveTrades');wrap(saveHabits,'saveHabits');wrap(saveSettings,'saveSettings');wrap(saveStrats,'saveStrats');wrap(savePayouts,'savePayouts')})();
+document.addEventListener('DOMContentLoaded',()=>{const l=$('tabLogin'),r=$('tabRegister');if(l)l.onclick=()=>setAuthMode('login');if(r)r.onclick=()=>setAuthMode('register');
+ const cp=$('cloudPass');if(cp)cp.addEventListener('keydown',e=>{if(e.key==='Enter'){if(authMode==='login')cloudLogin();else cloudRegister()}});
+ const cm=$('cloudMail');if(cm)cm.addEventListener('keydown',e=>{if(e.key==='Enter'){if(authMode==='login')cloudLogin();else cloudRegister()}});});
+
 </script></body></html>
